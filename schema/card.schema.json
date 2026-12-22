@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enoraminc/rulebook/schema/card.schema.json",
+  "title": "ActionCard",
+  "description": "An action that a software agent wants to take, as shown to the person who decides. The Go type card.ActionCard and the types in card.ts describe the same shape.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "The type of action, as named by the host application, for example purchase.payment."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["info", "warning", "critical"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+      "description": "One line."
+    },
+    "facts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 3
+    },
+    "verbs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["bless", "hold", "reject", "answer"]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "What the person can do. To bless is to approve."
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "The key to send with the real write. It never changes."
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Absent means the card never expires."
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "by": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Who issued the card."
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When it was issued."
+        },
+        "surface": {
+          "type": "string",
+          "description": "Which surface it was issued for. Absent means every surface."
+        }
+      },
+      "required": ["by", "at"],
+      "additionalProperties": false
+    },
+    "spokenTwin": {
+      "type": "string",
+      "description": "The card in one sentence, for a voice interface."
+    }
+  },
+  "required": ["id", "kind", "severity", "title", "verbs", "idempotencyKey", "audit"],
+  "additionalProperties": false
+}

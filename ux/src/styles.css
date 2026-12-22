@@ -1,0 +1,92 @@
+/* To change the look, override the --rb-* properties on .rb-card. */
+.rb-card {
+  --rb-bg: #ffffff;
+  --rb-fg: #1a1a1a;
+  --rb-muted: #6b6b6b;
+  --rb-line: #e3e0da;
+  --rb-sev-info: #6b6b6b;
+  --rb-sev-warning: #b45309;
+  --rb-sev-critical: #b91c1c;
+  --rb-bless: #166534;
+  --rb-reject: #b91c1c;
+  --rb-radius: 12px;
+
+  background: var(--rb-bg);
+  color: var(--rb-fg);
+  border: 1px solid var(--rb-line);
+  border-radius: var(--rb-radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  overflow: hidden; /* the stamp starts larger than the card */
+}
+.rb-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.rb-persona { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.rb-avatar {
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--rb-line); font-size: 0.7rem; font-weight: 700;
+}
+.rb-persona-name { font-weight: 600; }
+.rb-persona-kind { color: var(--rb-muted); }
+.rb-badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rb-sev, .rb-mode {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor;
+}
+.rb-sev-badge-info { color: var(--rb-sev-info); }
+.rb-sev-badge-warning { color: var(--rb-sev-warning); }
+.rb-sev-badge-critical { color: var(--rb-sev-critical); }
+.rb-mode { color: var(--rb-muted); }
+.rb-title { margin: 0; font-size: 1rem; font-weight: 600; }
+.rb-amount { font-variant-numeric: tabular-nums; font-weight: 700; }
+.rb-facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.rb-fact { font-size: 0.85rem; color: var(--rb-muted); }
+.rb-question { margin: 0; font-size: 0.9rem; border-left: 3px solid var(--rb-line); padding-left: 8px; }
+.rb-cited { margin: 0; font-size: 0.8rem; color: var(--rb-muted); font-style: italic; }
+.rb-verbs { display: flex; gap: 8px; }
+.rb-verb {
+  flex: 1; padding: 8px 12px; border-radius: 8px; font: inherit; font-weight: 600;
+  border: 1px solid var(--rb-line); background: transparent; color: inherit;
+  cursor: pointer;
+}
+.rb-verb:disabled { opacity: 0.5; cursor: default; }
+.rb-verb-bless { border-color: var(--rb-bless); color: var(--rb-bless); }
+.rb-verb-reject { border-color: var(--rb-reject); color: var(--rb-reject); }
+.rb-composer { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+.rb-note {
+  flex: 1 1 12rem; min-width: 0; padding: 8px; border: 1px solid var(--rb-line); border-radius: 8px;
+  font: inherit; background: transparent; color: inherit; resize: vertical;
+}
+.rb-send, .rb-cancel {
+  padding: 8px 12px; border-radius: 8px; border: 1px solid var(--rb-line);
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+@media (max-width: 480px) {
+  .rb-verb, .rb-send, .rb-cancel { min-height: 44px; }
+  .rb-note { flex-basis: 100%; }
+}
+.rb-send:disabled, .rb-cancel:disabled { opacity: 0.5; cursor: default; }
+.rb-expired { margin: 0; font-size: 0.85rem; color: var(--rb-muted); font-style: italic; }
+.rb-stamp {
+  margin: 0; justify-self: center; text-align: center; font-weight: 800; letter-spacing: 0.2em;
+  border: 3px double currentColor; border-radius: 8px; padding: 6px 20px;
+  transform: rotate(-3deg);
+  animation: rb-stamp-in 220ms ease-out;
+}
+/* These take the focus only because the buttons are gone. */
+.rb-stamp:focus, .rb-expired:focus { outline: none; }
+.rb-stamp-bless { color: var(--rb-bless); }
+.rb-stamp-reject { color: var(--rb-reject); }
+@keyframes rb-stamp-in {
+  from { transform: rotate(-3deg) scale(1.6); opacity: 0; }
+  to { transform: rotate(-3deg) scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-stamp { animation: none; }
+}
+.rb-foot { font-size: 0.7rem; color: var(--rb-muted); }
+.rb-feed { display: grid; gap: 12px; }
+.rb-feed-loading, .rb-feed-error, .rb-feed-empty { text-align: center; padding: 24px 0; }
+.rb-feed-error { color: var(--rb-sev-critical, #b91c1c); }

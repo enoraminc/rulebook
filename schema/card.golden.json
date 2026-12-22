@@ -1,0 +1,24 @@
+{
+  "id": "REQ-42",
+  "kind": "purchase.payment",
+  "severity": "warning",
+  "title": "Pay 750,000 to Vendor X",
+  "facts": [
+    "Amount: 750,000",
+    "Vendor: X",
+    "Budget line: maintenance"
+  ],
+  "verbs": [
+    "bless",
+    "hold",
+    "reject"
+  ],
+  "idempotencyKey": "REQ-42",
+  "expiresAt": "2026-07-03T08:00:00Z",
+  "audit": {
+    "by": "purchasing-agent",
+    "at": "2026-07-02T08:00:00Z",
+    "surface": "web"
+  },
+  "spokenTwin": "Approve the 750 thousand payment to Vendor X?"
+}
